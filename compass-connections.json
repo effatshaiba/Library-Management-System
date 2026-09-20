@@ -1,0 +1,24 @@
+{
+  "type": "Compass Connections",
+  "version": {
+    "$numberInt": "1"
+  },
+  "connections": [
+    {
+      "id": "bac23acf-1d60-413c-b8de-6c1cca41a1f1",
+      "lastUsed": {
+        "$date": {
+          "$numberLong": "1782630145945"
+        }
+      },
+      "favorite": {
+        "name": "Library Management System"
+      },
+      "savedConnectionType": "recent",
+      "connectionOptions": {
+        "connectionString": "mongodb://admin@localhost:27017/",
+        "oidc": {}
+      }
+    }
+  ]
+}

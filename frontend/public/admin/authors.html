@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authors — LMS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="../css/admin-style.css" rel="stylesheet">
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<nav class="sidebar" id="sidebar"></nav>
+
+<div class="main-content">
+  <div class="top-bar" id="topBar"></div>
+  <div class="content-area">
+    <div class="page-header">
+      <h2>Authors</h2>
+      <button class="btn btn-primary" id="addAuthorBtn">
+        <i class="fa-solid fa-plus me-2"></i>Add Author
+      </button>
+    </div>
+
+    <div class="table-card">
+      <div class="card-header">
+        <div class="card-header-title"><i class="fa-solid fa-user-pen"></i>All Authors</div>
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="form-control" id="searchInput" placeholder="Search authors…">
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Nationality</th>
+              <th>Birth Year</th>
+              <th>Bio</th>
+              <th>Books Count</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="authorsTable">
+            <tr><td colspan="6" class="text-center text-muted py-4"><i class="fa-solid fa-circle-notch fa-spin me-2"></i>Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Author Modal -->
+<div class="modal fade" id="addAuthorModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-user-pen me-2 text-primary"></i>Add Author</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="addAuthorForm">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" name="name" required placeholder="Author full name">
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nationality</label>
+              <input type="text" class="form-control" name="nationality" placeholder="e.g. American">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Birth Year</label>
+              <input type="number" class="form-control" name="birthYear" placeholder="e.g. 1970">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Bio</label>
+            <textarea class="form-control" name="bio" rows="3" placeholder="Short biography"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Author Modal -->
+<div class="modal fade" id="editAuthorModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-user-pen me-2 text-primary"></i>Edit Author</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="editAuthorForm">
+        <input type="hidden" name="id" id="editAuthorId">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" name="name" id="editAuthorName" required placeholder="Author full name">
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nationality</label>
+              <input type="text" class="form-control" name="nationality" id="editAuthorNationality" placeholder="e.g. American">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Birth Year</label>
+              <input type="number" class="form-control" name="birthYear" id="editAuthorBirthYear" placeholder="e.g. 1970">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Bio</label>
+            <textarea class="form-control" name="bio" id="editAuthorBio" rows="3" placeholder="Short biography"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Author Modal -->
+<div class="modal fade" id="deleteAuthorModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i>Confirm Delete</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete the following author? This action cannot be undone.</p>
+        <div class="alert alert-warning">
+          <strong id="deleteAuthorNameText">Author Name</strong>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteAuthorBtn">Delete Author</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/admin/layout.js"></script>
+<script src="../js/admin/authors.js"></script>
+<script>
+  renderAdminSidebar('authors');
+  renderTopBar('Authors', 'fa-user-pen');
+</script>
+</body>
+</html>

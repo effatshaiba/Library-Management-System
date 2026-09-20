@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Library Management System — Sign in to manage books, members, and reservations.">
+  <title>Library Management System — Welcome</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #818cf8;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --danger: #ef4444;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --shadow-lg: 0 20px 60px rgba(79, 70, 229, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0c29;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated gradient background */
+    .bg-animated {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      z-index: 0;
+    }
+
+    .bg-animated::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,70,229,0.35) 0%, transparent 70%);
+      top: -200px;
+      left: -200px;
+      animation: float1 8s ease-in-out infinite alternate;
+    }
+
+    .bg-animated::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6,182,212,0.25) 0%, transparent 70%);
+      bottom: -150px;
+      right: -100px;
+      animation: float2 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes float1 {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(80px, 60px) scale(1.15); }
+    }
+    @keyframes float2 {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(-60px, -80px) scale(1.2); }
+    }
+
+    /* Page wrapper */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 2rem 0;
+    }
+
+    /* Branding */
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: #fff;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 24px rgba(79,70,229,0.4);
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+
+    .brand-subtitle {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Auth card */
+    .auth-card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Tab header */
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      color: rgba(255,255,255,0.55);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+      border: none;
+      background: transparent;
+      position: relative;
+    }
+
+    .auth-tab.active {
+      color: #fff;
+    }
+
+    .auth-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent));
+      border-radius: 2px 2px 0 0;
+    }
+
+    .auth-tab:hover:not(.active) {
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* Form pane */
+    .auth-pane {
+      padding: 2rem;
+      display: none;
+    }
+
+    .auth-pane.active {
+      display: block;
+    }
+
+    /* Form elements */
+    .form-label {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control,
+    .form-select {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      color: #fff;
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      transition: all 0.25s;
+    }
+
+    .form-control::placeholder { color: rgba(255,255,255,0.35); }
+
+    .form-control:focus,
+    .form-select:focus {
+      background: rgba(255,255,255,0.15);
+      border-color: var(--primary-light);
+      color: #fff;
+      box-shadow: 0 0 0 3px rgba(129,140,248,0.25);
+      outline: none;
+    }
+
+    .form-select option { background: #302b63; color: #fff; }
+
+    .input-group-text {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-right: none;
+      color: rgba(255,255,255,0.6);
+      border-radius: 10px 0 0 10px;
+    }
+
+    .input-group .form-control {
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .input-group .form-control:focus {
+      border-left: none;
+    }
+
+    /* Primary button */
+    .btn-auth {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(79,70,229,0.35);
+    }
+
+    .btn-auth:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(79,70,229,0.45);
+      color: #fff;
+    }
+
+    .btn-auth:active { transform: translateY(0); }
+
+    .btn-auth:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Alert */
+    .alert-lms {
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+
+    .alert-danger-lms {
+      background: rgba(239,68,68,0.15);
+      border: 1px solid rgba(239,68,68,0.35);
+      color: #fca5a5;
+    }
+
+    .alert-success-lms {
+      background: rgba(16,185,129,0.15);
+      border: 1px solid rgba(16,185,129,0.35);
+      color: #6ee7b7;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.8rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Password toggle */
+    .btn-toggle-pass {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-left: none;
+      color: rgba(255,255,255,0.6);
+      border-radius: 0 10px 10px 0;
+      cursor: pointer;
+      padding: 0 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .btn-toggle-pass:hover { color: #fff; background: rgba(255,255,255,0.15); }
+
+    /* Spinner */
+    .btn-spinner {
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 0.4rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Scroll lock */
+    .d-none { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .auth-card { border-radius: 16px; }
+      .brand-title { font-size: 1.6rem; }
+      .auth-pane { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animated"></div>
+
+  <div class="page-wrapper">
+    <div class="container">
+
+      <!-- Branding Header -->
+      <div class="text-center mb-4">
+        <div class="brand-logo">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+        <h1 class="brand-title">Manuscript Library</h1>
+        <p class="brand-subtitle">Your complete library management solution</p>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="auth-card">
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">
+            <i class="fa-solid fa-right-to-bracket me-1"></i> Sign In
+          </button>
+          <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">
+            <i class="fa-solid fa-user-plus me-1"></i> Register
+          </button>
+        </div>
+
+        <!-- Login Pane -->
+        <div class="auth-pane active" id="paneLogin">
+          <div class="alert-lms alert-danger-lms" id="loginAlert">
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+            <span id="loginAlertMsg"></span>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="loginEmail">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                <input type="email" class="form-control" id="loginEmail"
+                       placeholder="you@example.com" required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" for="loginPassword">Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                <input type="password" class="form-control" id="loginPassword"
+                       placeholder="••••••••" required autocomplete="current-password">
+                <button type="button" class="btn-toggle-pass" onclick="togglePassword('loginPassword', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-auth" id="loginBtn">
+              <span id="loginBtnContent">
+                <i class="fa-solid fa-right-to-bracket me-2"></i>Sign In
+              </span>
+            </button>
+          </form>
+
+          <div class="divider">or</div>
+
+          <p class="text-center mb-0" style="color:rgba(255,255,255,0.5);font-size:0.85rem;">
+            New to Manuscript Library?
+            <a href="#" style="color:var(--primary-light);text-decoration:none;font-weight:600;"
+               onclick="switchTab('register'); return false;">Create an account</a>
+          </p>
+        </div>
+
+        <!-- Register Pane -->
+        <div class="auth-pane" id="paneRegister">
+          <div class="alert-lms alert-danger-lms" id="registerAlert">
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+            <span id="registerAlertMsg"></span>
+          </div>
+          <div class="alert-lms alert-success-lms" id="registerSuccess">
+            <i class="fa-solid fa-circle-check me-2"></i>
+            <span id="registerSuccessMsg"></span>
+          </div>
+
+          <form id="registerForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="regName">Full Name</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+                <input type="text" class="form-control" id="regName"
+                       placeholder="John Doe" required autocomplete="name">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="regEmail">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                <input type="email" class="form-control" id="regEmail"
+                       placeholder="you@example.com" required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="regPhone">Phone Number <span style="color:rgba(255,255,255,0.4);font-weight:400;">(optional)</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                <input type="tel" class="form-control" id="regPhone"
+                       placeholder="+1 234 567 8900" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" for="regPassword">Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                <input type="password" class="form-control" id="regPassword"
+                       placeholder="Min. 6 characters" required autocomplete="new-password" minlength="6">
+                <button type="button" class="btn-toggle-pass" onclick="togglePassword('regPassword', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-auth" id="registerBtn">
+              <span id="registerBtnContent">
+                <i class="fa-solid fa-user-plus me-2"></i>Create Account
+              </span>
+            </button>
+          </form>
+
+          <p class="text-center mt-3 mb-0" style="color:rgba(255,255,255,0.5);font-size:0.85rem;">
+            Already have an account?
+            <a href="#" style="color:var(--primary-light);text-decoration:none;font-weight:600;"
+               onclick="switchTab('login'); return false;">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/auth.js"></script>
+
+  <script>
+    // ── Role-based redirect on load ──────────────────────────
+    if (typeof isAuthenticated === 'function' && isAuthenticated()) {
+      redirectByRole(getUser().role);
+    }
+
+    // ── Tab switcher ─────────────────────────────────────────
+    function switchTab(tab) {
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('paneLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('paneRegister').classList.toggle('active', tab === 'register');
+      hideAllAlerts();
+    }
+
+    // ── Password visibility toggle ───────────────────────────
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon  = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    // ── Alert helpers ────────────────────────────────────────
+    function showAlert(id, msg) {
+      const el = document.getElementById(id);
+      const msgEl = document.getElementById(id + 'Msg') || el.querySelector('span:last-child');
+      if (msgEl) msgEl.textContent = msg;
+      el.style.display = 'flex';
+      el.style.alignItems = 'center';
+    }
+
+    function hideAlert(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    }
+
+    function hideAllAlerts() {
+      ['loginAlert','registerAlert','registerSuccess'].forEach(hideAlert);
+    }
+
+    // ── Set button loading state ─────────────────────────────
+    function setBtnLoading(btnId, contentId, loading) {
+      const btn = document.getElementById(btnId);
+      const content = document.getElementById(contentId);
+      if (loading) {
+        btn.disabled = true;
+        content.innerHTML = '<span class="btn-spinner"></span> Please wait…';
+      } else {
+        btn.disabled = false;
+      }
+    }
+
+    // ── Login form ───────────────────────────────────────────
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert('loginAlert');
+      setBtnLoading('loginBtn', 'loginBtnContent', true);
+
+      try {
+        const data = await apiRequest(API_ENDPOINTS.auth.login, {
+          method: 'POST',
+          body: JSON.stringify({
+            email:    document.getElementById('loginEmail').value.trim(),
+            password: document.getElementById('loginPassword').value,
+          }),
+        });
+
+        setToken(data.token);
+        setUser(data.user);
+        redirectByRole(data.user.role);
+      } catch (error) {
+        document.getElementById('loginAlertMsg').textContent = error.message;
+        document.getElementById('loginAlert').style.display = 'flex';
+        document.getElementById('loginAlert').style.alignItems = 'center';
+        setBtnLoading('loginBtn', 'loginBtnContent', false);
+        document.getElementById('loginBtnContent').innerHTML =
+          '<i class="fa-solid fa-right-to-bracket me-2"></i>Sign In';
+      }
+    });
+
+    // ── Register form ────────────────────────────────────────
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      hideAlert('registerAlert');
+      hideAlert('registerSuccess');
+      setBtnLoading('registerBtn', 'registerBtnContent', true);
+
+      const password = document.getElementById('regPassword').value;
+      if (password.length < 6) {
+        document.getElementById('registerAlertMsg').textContent = 'Password must be at least 6 characters.';
+        document.getElementById('registerAlert').style.display = 'flex';
+        document.getElementById('registerAlert').style.alignItems = 'center';
+        setBtnLoading('registerBtn', 'registerBtnContent', false);
+        document.getElementById('registerBtnContent').innerHTML =
+          '<i class="fa-solid fa-user-plus me-2"></i>Create Account';
+        return;
+      }
+
+      try {
+         const response = await apiRequest(API_ENDPOINTS.auth.register, {
+            method: 'POST',
+            body: JSON.stringify({
+                name: document.getElementById('regName').value.trim(),
+                email: document.getElementById('regEmail').value.trim(),
+                phone: document.getElementById('regPhone').value.trim(),
+                password: password,
+            }),
+        });
+        
+
+
+        document.getElementById('registerSuccessMsg').textContent =
+          'Account created! You can now sign in.';
+        document.getElementById('registerSuccess').style.display = 'flex';
+        document.getElementById('registerSuccess').style.alignItems = 'center';
+        document.getElementById('registerForm').reset();
+        setTimeout(() => switchTab('login'), 2500);
+      } catch (error) {
+        document.getElementById('registerAlertMsg').textContent = error.message;
+        document.getElementById('registerAlert').style.display = 'flex';
+        document.getElementById('registerAlert').style.alignItems = 'center';
+      } finally {
+        setBtnLoading('registerBtn', 'registerBtnContent', false);
+        document.getElementById('registerBtnContent').innerHTML =
+          '<i class="fa-solid fa-user-plus me-2"></i>Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

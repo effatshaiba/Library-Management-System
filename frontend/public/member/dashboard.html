@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Member Dashboard — Library Management System">
+  <title>My Dashboard — LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="../css/member-style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg" id="memberNavbar"></nav>
+
+<!-- Hero -->
+<div class="hero-section">
+  <div class="container">
+    <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> Member Portal</div>
+    <h1 class="hero-title">Welcome back, <span id="welcomeName">Member</span>!</h1>
+    <p class="hero-subtitle">Manage your borrowed books, track reservations, and view your reading history.</p>
+  </div>
+</div>
+
+<div class="container page-wrapper">
+  <!-- Stat cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="member-stat-card primary">
+        <div class="member-stat-icon"><i class="fa-solid fa-book-open"></i></div>
+        <div class="member-stat-value" id="statBorrowedCount">—</div>
+        <div class="member-stat-label">Books Borrowed</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="member-stat-card success">
+        <div class="member-stat-icon"><i class="fa-solid fa-check-circle"></i></div>
+        <div class="member-stat-value" id="statReturnedCount">—</div>
+        <div class="member-stat-label">Returned</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="member-stat-card danger">
+        <div class="member-stat-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+        <div class="member-stat-value" id="statPendingFines">—</div>
+        <div class="member-stat-label">Pending Fines</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="member-stat-card warning">
+        <div class="member-stat-icon"><i class="fa-solid fa-bookmark"></i></div>
+        <div class="member-stat-value" id="statActiveReservations">—</div>
+        <div class="member-stat-label">Reservations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Currently Borrowed -->
+    <div class="col-lg-8">
+      <div class="content-card">
+        <div class="content-card-header">
+          <h2 class="content-card-title"><i class="fa-solid fa-book-open"></i>Currently Borrowed</h2>
+          <a href="my-borrows.html" class="btn btn-sm btn-primary">View All</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead><tr><th>Book Title</th><th>Issue Date</th><th>Due Date</th><th>Status</th></tr></thead>
+            <tbody id="currentBorrowsTable">
+              <tr><td colspan="4" class="text-center text-muted py-4"><i class="fa-solid fa-circle-notch fa-spin me-2"></i>Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="col-lg-4">
+      <div class="content-card">
+        <div class="content-card-header">
+          <h2 class="content-card-title"><i class="fa-solid fa-bolt"></i>Recent Activity</h2>
+        </div>
+        <div class="content-card-body p-0">
+          <div id="recentActivityList" style="padding: 0 1.5rem;">
+            <div class="text-center text-muted py-4"><i class="fa-solid fa-circle-notch fa-spin me-2"></i>Loading…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/member/layout.js"></script>
+<script src="../js/member/dashboard.js"></script>
+<script>renderMemberNav('dashboard');</script>
+</body></html>
